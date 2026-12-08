@@ -133,15 +133,320 @@ fbq('track','PageView');
     <li>Requisitos;</li>
     <li>Próximos passos.</li>
   </ul>
-  <a class="btn" id="cta" href="https://wa.me/5534992474348?text=Oi%2C%20Andrey.%20Vi%20a%20p%C3%A1gina%20do%20Protocolo%20ACDB%20e%20quero%20saber%20investimento%20e%20requisitos." target="_blank" rel="noopener">Chamar no WhatsApp →</a>
+  <a class="btn" id="cta" href="https://wa.me/5534992474348?text=Oi%2C%20Andrey.%20Vi%20a%20p%C3%A1gina%20do%20Protocolo%20ACDB%20e%20quero%20saber%20investimento%20e%20requisitos." onclick="cpPopupAbrir();return false;">Chamar no WhatsApp →</a>
 </section>
 
 <footer class="col">Podium 360 · Andrey Ferraz · Aceleração de clínicas odontológicas</footer>
 
 <script>
-  document.getElementById('cta').addEventListener('click',function(){
-    try{ if(window.fbq) fbq('track','Contact'); }catch(e){}
-  });
+window.CP_POPUP = {
+  "evento": "pagina-1-home",
+  "servidor": "",
+  "webhook": "https://icycassowary-n8n.cloudfy.live/webhook/funil-lead",
+  "cabecalho": "Leva 30 segundos",
+  "niveis": [
+    {
+      "id": "meio",
+      "rotulo": "Meio",
+      "eventos": [
+        "Lead"
+      ]
+    },
+    {
+      "id": "b",
+      "rotulo": "B",
+      "eventos": [
+        "Lead",
+        "lead-prioridade-b"
+      ]
+    },
+    {
+      "id": "a",
+      "rotulo": "A",
+      "eventos": [
+        "Lead",
+        "lead-prioridade-b",
+        "lead-prioridade-a"
+      ]
+    }
+  ],
+  "perguntas": [
+    {
+      "id": "nome",
+      "tipo": "texto",
+      "titulo": "Qual o seu nome?",
+      "placeholder": "Seu nome"
+    },
+    {
+      "id": "whatsapp",
+      "tipo": "whatsapp",
+      "titulo": "Qual o seu WhatsApp?",
+      "ajuda": "É por ele que a gente marca o seu diagnóstico.",
+      "placeholder": "(34) 99999-9999"
+    },
+    {
+      "id": "papel",
+      "tipo": "opcoes",
+      "titulo": "Qual o seu papel na clínica?",
+      "opcoes": [
+        {
+          "valor": "dono",
+          "rotulo": "Sou dono(a) ou sócio(a)"
+        },
+        {
+          "valor": "gestor",
+          "rotulo": "Sou gestor(a) ou gerente",
+          "nivel": "meio"
+        },
+        {
+          "valor": "sem-clinica",
+          "rotulo": "Sou dentista e ainda não tenho clínica",
+          "qualifica": false
+        },
+        {
+          "valor": "outro",
+          "rotulo": "Outro",
+          "qualifica": false
+        }
+      ]
+    },
+    {
+      "id": "faturamento",
+      "tipo": "opcoes",
+      "titulo": "Quanto a clínica fatura por mês?",
+      "opcoes": [
+        {
+          "valor": "ate-30k",
+          "rotulo": "Até R$ 30 mil",
+          "qualifica": false
+        },
+        {
+          "valor": "30k-80k",
+          "rotulo": "De R$ 30 mil a R$ 80 mil",
+          "nivel": "meio"
+        },
+        {
+          "valor": "80k-200k",
+          "rotulo": "De R$ 80 mil a R$ 200 mil",
+          "nivel": "b"
+        },
+        {
+          "valor": "200k+",
+          "rotulo": "Acima de R$ 200 mil",
+          "nivel": "a"
+        }
+      ]
+    }
+  ],
+  "qualificado": {
+    "titulo": "Você tem o perfil, {nome}!",
+    "texto": "Vou te levar para o WhatsApp para marcar o diagnóstico da sua clínica.",
+    "botao": "Continuar no WhatsApp →",
+    "whatsapp": "5534992474348",
+    "mensagem": "Oi, Andrey! Sou {nome}. Vi a página do Protocolo ACDB e quero agendar o diagnóstico da minha clínica.",
+    "redirecionarEmMs": 2500
+  },
+  "naoQualificado": {
+    "titulo": "Obrigado pela sinceridade, {nome}!",
+    "texto": "Pelo momento da sua clínica, o diagnóstico ainda não é o próximo passo. No Instagram eu mostro o que fazer agora para chegar lá.",
+    "botao": "Seguir no Instagram →",
+    "link": "https://www.instagram.com/andreyfbferraz/"
+  }
+};
 </script>
+<!-- =====================================================================
+     POPUP DE QUALIFICAÇÃO (v2 · níveis de lead)
+     Cole este bloco inteiro antes de </body>. Abra com:  onclick="cpPopupAbrir()"
+     TUDO o que muda de página para página fica em window.CP_POPUP (declare ANTES deste bloco):
+       - perguntas (texto, whatsapp, email, opcoes), em qualquer ordem e quantidade
+       - em cada opção: qualifica:false (desqualifica) ou nivel:'meio'|'b'|'a' (teto do nível)
+       - niveis: do mais baixo ao mais alto, cada um com os eventos de Pixel que dispara
+       - destino do qualificado (WhatsApp de quem agenda + mensagem pronta) e do não qualificado
+       - servidor (JSON, ex.: função do CRM) e/ou webhook (form-urlencoded, ex.: n8n, Make, Zapier)
+     REGRAS:
+       1. Marcou alguma opção com qualifica:false → NÃO QUALIFICADO: nada vai pro CRM e NENHUM evento de lead
+          dispara (o tráfego só aprende com quem qualifica).
+       2. Senão, o nível do lead = o MENOR teto entre as opções escolhidas (opção sem nivel = sem teto).
+       3. Cada nível dispara os eventos da lista dele. O 'Lead' sai com eventID, que vai junto pro servidor
+          (a CAPI usa o mesmo id e a Meta conta 1).
+     ===================================================================== -->
+
+
+<style>
+.cpp{ --cpp-acao:#1B2A6E; --cpp-acao-txt:#FFFFFF; --cpp-texto:#1B2A6E; --cpp-borda:#E2E2E2; --cpp-suave:#F5F5F5;
+  position:fixed; inset:0; z-index:9999; background:rgba(0,0,0,.6); display:flex; align-items:flex-end; justify-content:center;
+  font-family:var(--cpp-fonte, "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif); color:var(--cpp-texto); }
+.cpp[hidden]{ display:none; }
+.cpp-caixa{ background:#fff; width:100%; max-width:480px; border-radius:16px 16px 0 0; padding:22px 20px 26px; max-height:92vh; overflow:auto;
+  box-shadow:0 -10px 40px rgba(0,0,0,.25); animation:cppSobe .25s ease-out; }
+@media (min-width:600px){ .cpp{ align-items:center; } .cpp-caixa{ border-radius:16px; padding:28px; } }
+@keyframes cppSobe{ from{ transform:translateY(30px); opacity:0 } to{ transform:none; opacity:1 } }
+.cpp-topo{ display:flex; justify-content:space-between; align-items:center; font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:.05em; opacity:.6; }
+.cpp-fechar{ background:none; border:0; font-size:26px; line-height:1; cursor:pointer; color:inherit; padding:4px 8px; }
+.cpp-barra{ height:4px; background:var(--cpp-suave); border-radius:4px; margin:12px 0 22px; overflow:hidden; }
+.cpp-barra i{ display:block; height:100%; width:0; background:var(--cpp-acao); transition:width .3s; }
+.cpp-titulo{ font-size:21px; font-weight:800; line-height:1.25; margin:0 0 6px; }
+.cpp-ajuda{ font-size:14px; opacity:.7; margin:0 0 14px; }
+.cpp-input{ width:100%; font:inherit; font-size:17px; padding:15px 14px; border:2px solid var(--cpp-borda); border-radius:10px; margin-top:10px; color:inherit; box-sizing:border-box; }
+.cpp-input:focus{ outline:none; border-color:var(--cpp-acao); }
+.cpp-erro{ color:var(--cpp-acao); font-size:13px; font-weight:700; min-height:18px; margin-top:6px; }
+.cpp-opcao{ display:block; width:100%; text-align:left; font:inherit; font-size:15px; font-weight:600; padding:14px; margin-top:8px;
+  background:#fff; border:2px solid var(--cpp-borda); border-radius:10px; cursor:pointer; color:inherit; }
+.cpp-opcao:hover{ border-color:var(--cpp-acao); }
+.cpp-opcao.sel{ border-color:var(--cpp-acao); background:rgba(27,42,110,.06); }
+.cpp-acoes{ display:flex; gap:10px; margin-top:18px; }
+.cpp-voltar{ background:none; border:0; font:inherit; font-weight:700; cursor:pointer; color:inherit; opacity:.6; padding:0 6px; }
+.cpp-btn{ flex:1; display:block; text-align:center; text-decoration:none; font:inherit; font-weight:800; font-size:16px; text-transform:uppercase;
+  background:var(--cpp-acao); color:var(--cpp-acao-txt); border:0; border-radius:10px; padding:16px; cursor:pointer; }
+.cpp-btn:focus-visible,.cpp-opcao:focus-visible{ outline:3px solid var(--cpp-texto); outline-offset:2px; }
+.cpp-final{ text-align:center; padding:8px 0 4px; }
+.cpp-final .cpp-titulo{ font-size:23px; }
+.cpp-final p{ font-size:15px; line-height:1.5; margin:8px 0 0; }
+.cpp-final .cpp-btn{ margin-top:20px; }
+</style>
+
+<div class="cpp" id="cpPopup" hidden role="dialog" aria-modal="true" aria-labelledby="cppTitulo">
+  <div class="cpp-caixa">
+    <div class="cpp-topo"><span id="cppPasso"></span><button class="cpp-fechar" type="button" aria-label="Fechar" onclick="cpPopupFechar()">×</button></div>
+    <div class="cpp-barra"><i id="cppBarra"></i></div>
+    <div id="cppCorpo"></div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var C = window.CP_POPUP, P = C.perguntas, N = C.niveis || [{ id:'lead', rotulo:'Lead', eventos:['Lead'] }];
+  var i = 0, resp = {}, rot = {}, utm = {};
+  var $ = function(id){ return document.getElementById(id); };
+  var esc = function(t){ return String(t == null ? '' : t).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); };
+  var primeiro = function(){ return ((resp.nome || '').trim().split(/\s+/)[0]) || ''; };
+  var preenche = function(t){ return String(t).replace(/\{(\w+)\}/g, function(_, k){ return k === 'nome' ? primeiro() : (rot[k] || resp[k] || ''); }); };
+  var cookie = function(n){ var m = document.cookie.match(new RegExp('(?:^|; )' + n + '=([^;]*)')); return m ? decodeURIComponent(m[1]) : ''; };
+
+  try{ var q = new URLSearchParams(location.search);
+    ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','fbclid'].forEach(function(k){ if (q.get(k)) utm[k] = q.get(k); });
+  }catch(e){}
+
+  function digitos(v){ return String(v || '').replace(/\D/g, ''); }
+  function whatsCompleto(v){ var d = digitos(v); return (d.length === 10 || d.length === 11) ? '55' + d : d; }
+
+  function render(){
+    var p = P[i];
+    $('cppPasso').textContent = 'Passo ' + (i + 1) + ' de ' + P.length + ' · ' + (C.cabecalho || '');
+    $('cppBarra').style.width = (i / P.length * 100) + '%';
+    var h = '<h2 class="cpp-titulo" id="cppTitulo">' + esc(p.titulo) + '</h2>';
+    if (p.ajuda) h += '<p class="cpp-ajuda">' + esc(p.ajuda) + '</p>';
+    var voltar = i ? '<button type="button" class="cpp-voltar" id="cppVoltar">← Voltar</button>' : '';
+    if (p.tipo === 'opcoes'){
+      p.opcoes.forEach(function(o, k){
+        h += '<button type="button" class="cpp-opcao' + (resp[p.id] === o.valor ? ' sel' : '') + '" data-k="' + k + '">' + esc(o.rotulo) + '</button>';
+      });
+      h += '<div class="cpp-erro" id="cppErro"></div><div class="cpp-acoes">' + voltar + '</div>';
+    } else {
+      var tipo = p.tipo === 'whatsapp' ? 'tel' : (p.tipo === 'email' ? 'email' : 'text');
+      var auto = p.tipo === 'whatsapp' ? 'tel' : (p.tipo === 'email' ? 'email' : 'name');
+      h += '<input class="cpp-input" id="cppInput" type="' + tipo + '" autocomplete="' + auto + '" placeholder="' + esc(p.placeholder || '') + '" value="' + esc(resp[p.id] || '') + '">';
+      h += '<div class="cpp-erro" id="cppErro"></div><div class="cpp-acoes">' + voltar +
+           '<button type="button" class="cpp-btn" id="cppProximo">' + (i === P.length - 1 ? 'Enviar →' : 'Continuar →') + '</button></div>';
+    }
+    $('cppCorpo').innerHTML = h;
+    var v = $('cppVoltar'); if (v) v.onclick = function(){ i--; render(); };
+    if (p.tipo === 'opcoes'){
+      Array.prototype.forEach.call(document.querySelectorAll('.cpp-opcao'), function(b){
+        b.onclick = function(){ var o = p.opcoes[+b.dataset.k]; resp[p.id] = o.valor; rot[p.id] = o.rotulo; avancar(); };
+      });
+    } else {
+      var inp = $('cppInput');
+      setTimeout(function(){ try{ inp.focus(); }catch(e){} }, 50);
+      inp.onkeydown = function(e){ if (e.key === 'Enter'){ e.preventDefault(); $('cppProximo').click(); } };
+      $('cppProximo').onclick = function(){
+        var val = inp.value.trim(), erro = '';
+        if (!val) erro = 'Preencha para continuar.';
+        else if (p.tipo === 'texto' && val.length < 2) erro = 'Digite o seu nome.';
+        else if (p.tipo === 'whatsapp' && (digitos(val).length < 10 || digitos(val).length > 15)) erro = 'WhatsApp com DDD, só números.';
+        else if (p.tipo === 'email' && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(val)) erro = 'E-mail inválido.';
+        if (erro){ $('cppErro').textContent = erro; return; }
+        resp[p.id] = val; rot[p.id] = val; avancar();
+      };
+    }
+  }
+
+  function avancar(){ if (i < P.length - 1){ i++; render(); } else { concluir(); } }
+
+  // null = não qualificado · senão o objeto do nível
+  function nivel(){
+    var teto = N.length - 1;
+    for (var k = 0; k < P.length; k++){
+      var p = P[k]; if (p.tipo !== 'opcoes') continue;
+      var o = p.opcoes.filter(function(x){ return x.valor === resp[p.id]; })[0];
+      if (!o) continue;
+      if (o.qualifica === false) return null;
+      if (o.nivel){ var idx = N.map(function(n){ return n.id; }).indexOf(o.nivel); if (idx >= 0 && idx < teto) teto = idx; }
+    }
+    return N[teto];
+  }
+
+  function enviar(nv, eventId){
+    var fone = whatsCompleto(resp.whatsapp || '');
+    var base = { pagina: location.href.split('?')[0], variante: document.documentElement.dataset.variante || '', prioridade: nv.rotulo };
+    if (C.servidor){
+      try{
+        var corpo = { funil: C.evento, utm: utm, event_id: eventId, fbp: cookie('_fbp'), fbc: cookie('_fbc') };
+        Object.keys(base).forEach(function(k){ corpo[k] = base[k]; });
+        P.forEach(function(p){ corpo[p.id] = p.tipo === 'whatsapp' ? fone : (resp[p.id] || ''); if (p.tipo === 'opcoes') corpo[p.id + '_rotulo'] = rot[p.id] || ''; });
+        fetch(C.servidor, { method:'POST', headers:{ 'Content-Type':'application/json' }, keepalive:true, body: JSON.stringify(corpo) }).catch(function(){});
+      }catch(e){}
+    }
+    if (C.webhook){
+      try{
+        var b = new URLSearchParams({ evento: C.evento || '', qualificado: 'sim', enviado_em: new Date().toISOString(), event_id: eventId, fbp: cookie('_fbp'), fbc: cookie('_fbc') || (utm.fbclid ? 'fb.1.' + Date.now() + '.' + utm.fbclid : ''), ua: navigator.userAgent, eventos: (nv.eventos || []).join(',') });
+        Object.keys(base).forEach(function(k){ b.append(k, base[k]); });
+        P.forEach(function(p){
+          b.append(p.id, p.tipo === 'whatsapp' ? '+' + fone : (resp[p.id] || ''));
+          if (p.tipo === 'opcoes') b.append(p.id + '_rotulo', rot[p.id] || '');
+        });
+        Object.keys(utm).forEach(function(k){ b.append(k, utm[k]); });
+        fetch(C.webhook, { method:'POST', mode:'no-cors', keepalive:true, body:b }).catch(function(){});
+      }catch(e){}
+    }
+  }
+
+  function pixel(nv, eventId){
+    if (!window.fbq) return;
+    (nv.eventos || []).forEach(function(ev){
+      try{
+        var dados = { content_name: C.evento, prioridade: nv.rotulo };
+        if (ev === 'Lead') fbq('track', 'Lead', dados, { eventID: eventId });
+        else fbq('trackCustom', ev, dados, { eventID: eventId + ':' + ev }); // mesmo id que o servidor manda pela CAPI
+      }catch(e){}
+    });
+  }
+
+  function concluir(){
+    var nv = nivel(), ok = !!nv, cfg = ok ? C.qualificado : C.naoQualificado;
+    $('cppBarra').style.width = '100%';
+    $('cppPasso').textContent = ok ? 'Aplicação aprovada' : 'Aplicação recebida';
+    if (ok){
+      var eventId = 'cp-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 8);
+      pixel(nv, eventId);
+      enviar(nv, eventId);
+    }
+    var link = ok ? 'https://wa.me/' + cfg.whatsapp + '?text=' + encodeURIComponent(preenche(cfg.mensagem)) : cfg.link;
+    $('cppCorpo').innerHTML = '<div class="cpp-final"><h2 class="cpp-titulo" id="cppTitulo">' + esc(preenche(cfg.titulo)) + '</h2>' +
+      '<p>' + esc(preenche(cfg.texto)) + '</p>' +
+      '<a class="cpp-btn" id="cppDestino" href="' + esc(link) + '"' + (ok ? '' : ' target="_blank" rel="noopener"') + '>' + esc(cfg.botao) + '</a></div>';
+    $('cppDestino').onclick = function(){ try{ if (ok && window.fbq) fbq('track', 'Contact'); }catch(e){} };
+    if (ok && cfg.redirecionarEmMs) setTimeout(function(){ location.href = link; }, cfg.redirecionarEmMs);
+  }
+
+  window.cpPopupAbrir = function(){ i = 0; $('cpPopup').hidden = false; document.body.style.overflow = 'hidden'; render(); };
+  window.cpPopupFechar = function(){ $('cpPopup').hidden = true; document.body.style.overflow = ''; };
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && !$('cpPopup').hidden) cpPopupFechar(); });
+  $('cpPopup').addEventListener('click', function(e){ if (e.target === this) cpPopupFechar(); });
+  var ano = document.getElementById('cpAnoAtual') || document.getElementById('cpAno'); if (ano) ano.textContent = new Date().getFullYear();
+})();
+</script>
+<!-- ===================== FIM POPUP DE QUALIFICAÇÃO ===================== -->
+
 </body>
 </html>
