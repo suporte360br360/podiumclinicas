@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Podium 360 · O protocolo de avaliação da clínica</title>
+<meta name="description" content="Protocolo ACDB para clínicas odontológicas. Andrey Ferraz, Podium 360.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&family=IBM+Plex+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --fundo:#FFFFFF; --texto:#1B2A6E; --card:#F1F2F5;
+    --destaque1:#F7941D; --destaque1-texto:#1B2A6E;
+    --destaque2:#1B2A6E; --destaque2-texto:#FFFFFF; --botao-texto:#FFFFFF;
+    --fonte-titulo:"Libre Baskerville", Georgia, serif;
+    --fonte-corpo:"IBM Plex Sans", system-ui, sans-serif;
+    --largura:620px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--fundo);color:var(--texto);font-family:var(--fonte-corpo);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+  .col{max-width:var(--largura);margin:0 auto;padding:0 20px}
+  section{padding:36px 0}
+  h1,h2,.gigante{font-family:var(--fonte-titulo);text-transform:uppercase;font-weight:700;line-height:1.15;letter-spacing:-.01em}
+  h1{font-size:clamp(28px,7vw,40px);padding-top:28px}
+  h1 u{text-decoration-thickness:3px;text-underline-offset:6px}
+  h2{font-size:clamp(20px,5vw,24px);margin-bottom:18px}
+  .faixa{padding:18px 0}
+  .faixa.f1{background:var(--destaque1);color:var(--destaque1-texto)}
+  .faixa.f1 p{font-weight:700;text-transform:uppercase;font-size:17px}
+  .faixa.f2{background:var(--destaque2);color:var(--destaque2-texto);padding:30px 0}
+  .faixa.f2 p{font-family:var(--fonte-titulo);font-weight:700;text-transform:uppercase;font-size:clamp(19px,4.8vw,23px);line-height:1.25}
+  ul{list-style:none}
+  li{text-transform:uppercase;font-size:15px;padding:6px 0;display:flex;gap:10px;align-items:flex-start}
+  .check li::before{content:"";flex:0 0 18px;height:18px;margin-top:2px;border-radius:4px;background:var(--destaque2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E") center/12px no-repeat}
+  .bolinha li::before{content:"•";font-weight:700;flex:0 0 18px;text-align:center}
+  .tese{font-weight:700;text-transform:uppercase;font-size:clamp(19px,4.8vw,22px);line-height:1.3;margin-top:28px}
+  .card{background:var(--card);border-radius:12px;padding:26px 22px;margin:8px 0}
+  .card .linha{font-size:15px;padding:6px 0;text-transform:uppercase}
+  .card .linha b{font-weight:700}
+  .card .nota{font-size:13px;opacity:.7;margin-top:10px;text-transform:uppercase}
+  .margem-rotulo{font-family:var(--fonte-titulo);text-transform:uppercase;font-size:22px;margin-top:22px}
+  .gigante{font-size:clamp(72px,22vw,96px);line-height:1;margin:4px 0 18px}
+  .bolso{font-weight:700;text-transform:uppercase;font-size:18px;line-height:1.35}
+  .btn{display:block;text-align:center;background:var(--destaque2);color:var(--botao-texto);font-weight:700;text-transform:uppercase;text-decoration:none;font-size:16px;padding:18px;border-radius:10px;margin-top:24px;transition:transform .15s,filter .15s}
+  .btn:hover{filter:brightness(.95);transform:translateY(-1px)}
+  .btn:focus-visible{outline:3px solid var(--texto);outline-offset:3px}
+  footer{font-size:12px;opacity:.6;text-align:center;padding:40px 0 30px}
+
+  .card .linha.sep{border-top:1px solid rgba(27,42,110,.15);margin-top:8px;padding-top:12px}
+  .faixa.f2 p{color:#FFFFFF}
+  .gigante{color:var(--texto)}
+  .ouro{color:#C96A0A}
+  .faixa.f1 + section{padding-top:40px}
+  section + section{margin-top:28px}
+  .tese{margin-bottom:28px}
+</style>
+<!-- Meta Pixel: Pixel Podium 360 -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','411736359521214');
+fbq('track','PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=411736359521214&ev=PageView&noscript=1"/></noscript>
+</head>
+<body>
+
+<header class="col">
+  <img src="logo.png" alt="Podium 360" width="84" height="84" style="display:block;margin:28px auto 0">
+  <h1>Eu implanto na sua clínica o protocolo que levou uma clínica de R$ 100 mil para <u>R$ 500 mil por mês</u>.</h1>
+</header>
+
+<div class="faixa f1" style="margin-top:24px"><div class="col"><p>A chave não foi mais paciente. Foi profissionalizar o caminho do paciente.</p></div></div>
+
+<section class="col">
+  <h2>Nós iremos juntos:</h2>
+  <ul class="check">
+    <li>Medir os 4 vazamentos da clínica com os seus números;</li>
+    <li>Instalar o Protocolo ACDB na avaliação;</li>
+    <li>Revisar a tabela de preços;</li>
+    <li>Plugar o acompanhamento de quem disse "vou pensar";</li>
+    <li>Plugar o retorno e a indicação.</li>
+  </ul>
+</section>
+
+<section class="col" style="padding-top:36px">
+  <h2>Se você é:</h2>
+  <ul class="bolinha">
+    <li>Dono ou dona de clínica odontológica com equipe;</li>
+    <li>Dentista que concentra a venda na própria cadeira;</li>
+    <li>Clínica de implante, prótese, ortodontia, estética ou reabilitação;</li>
+    <li>Dono que vê o faturamento cair toda vez que viaja…</li>
+  </ul>
+  <p class="tese">Você deveria estar vendendo tratamento com um protocolo de avaliação, não com desconto na tabela.</p>
+</section>
+
+<section class="col" style="padding-top:0">
+  <div class="card">
+    <h2>Bastidor das clínicas que atendi:</h2>
+    <p class="linha"><b>Consultorias presenciais em clínicas:</b> 114</p>
+    <p class="linha sep"><b>Clínica 1:</b> de R$ 20 mil para R$ 97 mil</p>
+    <p class="linha"><b>Clínica 2:</b> de R$ 80 mil para R$ 234 mil</p>
+    <p class="linha"><b>Clínica 3:</b> de R$ 100 mil para R$ 500 mil</p>
+    <p class="linha sep"><b>Clientes que subiram a tabela:</b> 96%, e a conversão subiu junto</p>
+    <p class="linha"><b>Indicações:</b> +67%</p>
+    <p class="nota">Faturamento mensal de clínicas atendidas. Resultado varia com a execução de cada clínica.</p>
+  </div>
+</section>
+
+<div class="faixa f2"><div class="col"><p>Juntos vamos instalar o ACDB na sua equipe para a clínica fechar mais avaliações sem depender de você na sala.</p></div></div>
+
+<section class="col">
+  <div class="card">
+    <h2>A conta do maior case:</h2>
+    <p class="linha"><b>Faturamento antes:</b> R$ 100 mil por mês</p>
+    <p class="linha"><b>Faturamento depois:</b> R$ 500 mil por mês</p>
+    <p class="linha"><b>O que mudou:</b> o caminho do paciente, da 1ª mensagem ao retorno</p>
+    <p class="margem-rotulo">Faturamento</p>
+    <p class="gigante">5×</p>
+    <p class="bolso">R$ 400 mil a mais por mês, na mesma clínica.</p>
+    <p class="nota">A chave foi o processo, não um paciente a mais.</p>
+  </div>
+</section>
+
+<section class="col" style="padding-top:8px">
+  <h2>Se quiser instalar o Protocolo ACDB na sua clínica, chame no WhatsApp que eu te passo:</h2>
+  <ul class="check">
+    <li>Investimento;</li>
+    <li>Requisitos;</li>
+    <li>Próximos passos.</li>
+  </ul>
+  <a class="btn" id="cta" href="https://wa.me/5534992474348?text=Oi%2C%20Andrey.%20Vi%20a%20p%C3%A1gina%20do%20Protocolo%20ACDB%20e%20quero%20saber%20investimento%20e%20requisitos." target="_blank" rel="noopener">Chamar no WhatsApp →</a>
+</section>
+
+<footer class="col">Podium 360 · Andrey Ferraz · Aceleração de clínicas odontológicas</footer>
+
+<script>
+  document.getElementById('cta').addEventListener('click',function(){
+    try{ if(window.fbq) fbq('track','Contact'); }catch(e){}
+  });
+</script>
+</body>
+</html>
